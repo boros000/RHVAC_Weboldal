@@ -150,7 +150,7 @@ echo '<style>
 .website-content .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
 .website-content .project-card{padding:0;overflow:hidden}
 .website-content .project-card-head{padding:16px 18px 12px;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.website-content .project-card-head strong{font-size:13px}
+.website-content .project-card-head strong{font-size:13px;flex:1}.website-content .project-card-thumb{width:64px;height:48px;object-fit:cover;border-radius:5px;border:1px solid #e5e7eb;flex:none}
 .website-content .project-card-body{padding:16px 18px}
 .website-content .project-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;margin:10px 0 15px}
 .website-content .project-photo{position:relative;min-width:0}.website-content .project-photo img{height:110px}.website-content .main-photo-choice{display:flex;align-items:center;gap:5px;margin:6px 0;font-size:11px;color:#183B45}.website-content .main-photo-choice input{margin:0;width:auto}
@@ -174,7 +174,10 @@ echo '<div class="section-title"><h2>Referencia-projektek</h2><span class="muted
 if(!$data['projects']) echo '<div class="card"><p class="muted">Még nincs feltöltött projekt.</p></div>';
 foreach($data['projects'] as $project){
  $id=(string)($project['id']??'');$photos=is_array($project['photos']??null)?$project['photos']:[];
- echo '<article class="card project-card"><div class="project-card-head"><strong>'.h($project['title']??'Új projekt').'</strong><span class="muted">'.count($photos).' kép</span></div><div class="project-card-body">';
+ echo '<article class="card project-card"><div class="project-card-head">';
+ $mainPhoto=(string)($project['main_photo']??($photos[0]??''));
+ if($mainPhoto!=='') echo '<img class="project-card-thumb" src="'.h(project_image_url($mainPhoto,$imageUrl)).'" alt="Főfotó">';
+ echo '<strong>'.h($project['title']??'Új projekt').'</strong><span class="muted">'.count($photos).' kép</span></div><div class="project-card-body">';
  echo '<form method="post"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="update_project"><input type="hidden" name="project_id" value="'.h($id).'"><label>Projekt címe<input name="title" required value="'.h($project['title']??'').'"></label>';
  echo '<div class="formgrid"><div><label>Kép fölötti felirat<input name="location" value="'.h($project['location']??'').'"></label></div><div><label>Rövid kiemelés / rendszer<input name="meta" value="'.h($project['meta']??$project['system']??'').'"></label></div></div>';
  echo '<label>Berendezés / márka (opcionális)<input name="system" value="'.h($project['system']??'').'"></label><label>Projekt leírása<textarea name="description" rows="4">'.h($project['description']??'').'</textarea></label><button class="button">Szövegek mentése</button></form>';
