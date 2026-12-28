@@ -133,3 +133,38 @@ main{margin-left:0!important}
 .app-header .header-title{font-size:15px;font-weight:600;color:#444}
 .app-header .header-new{margin-left:auto;background:#714b67;border-color:#714b67}
 @media(max-width:760px){.app-header{padding:0 14px;gap:10px}.app-header .header-title{font-size:14px}}
+
+
+/* RHVAC brand palette */
+:root{--ink:#183B45;--muted:#64777B;--line:#DEDCD4;--surface:#F5F3EF;--canvas:#F2EDE3;--purple:#65A69A;--purple-dark:#528F84;--teal:#65A69A;--shadow:0 1px 3px rgba(24,59,69,.08)}
+body{background:#F2EDE3;color:#183B45}
+.app-header{background:#F5F3EF;border-bottom-color:#DEDCD4}
+.app-header .header-title{color:#183B45}
+.app-header .header-back{color:#35383B;border-color:#D8D5CC}
+.content{background:#F2EDE3}
+.card,.lead-modal>.card,.lead-modal .columns>.card{background:#F5F3EF;border-color:#DEDCD4}
+.stage-column{background:#EAE5DA;border-color:#DED8CB}
+.stage-column h2{color:#183B45;border-bottom-color:#D3CCBF}
+.stage-column h2:after,.stage-column:nth-child(n) h2:after{background:#65A69A}
+.stage-column:nth-child(2) h2:after,.stage-column:nth-child(3) h2:after,.stage-column:nth-child(4) h2:after,.stage-column:nth-child(5) h2:after{background:#65A69A}
+.stage-column h2 small{color:#35383B}
+.lead-card{background:#F5F3EF;border-color:#DEDCD4;color:#183B45}
+.lead-card:hover{border-color:#65A69A;box-shadow:0 2px 7px rgba(24,59,69,.12)}
+.lead-card b,.lead-card span{color:#183B45}
+.lead-card .contact{color:#64777B}
+.lead-card .project-value{color:#477F73}
+.lead-card p{background:#EEEAE1;color:#35383B;border-left-color:#65A69A}
+.button,button,.app-header .header-new{background:#65A69A;border-color:#65A69A;color:#fff}
+.button:hover,button:hover,.app-header .header-new:hover{background:#528F84;border-color:#528F84}
+input,select,textarea{background:#fff;color:#183B45;border-color:#D8D5CC}
+input:focus,select:focus,textarea:focus{border-color:#65A69A;box-shadow:0 0 0 2px rgba(101,166,154,.16)}
+label{color:#35383B}
+.detail-top .crumb{color:#183B45}
+.lead-modal{background:#F2EDE3}
+.lead-modal .detail-top{background:#F5F3EF;border-bottom-color:#DEDCD4}
+.lead-modal .columns>.card:last-child{background:#F5F3EF}
+.lead-modal .card h2,.lead-modal .activity b{color:#183B45}
+.lead-modal .activity p{color:#35383B}
+.lead-modal .activity{border-bottom-color:#E4E0D7}
+.file-row{border-top-color:#E4E0D7}
+footer{background:#F5F3EF;color:#64777B;border-top-color:#DEDCD4}
