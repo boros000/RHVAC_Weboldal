@@ -11,7 +11,7 @@ function public_default_projects(): array {
   ['id'=>'ref-casa-135-mp','title'=>'Casă Unifamilială 135 mp (Parter)','location'=>'LOCUINȚĂ · 135 MP','meta'=>'135 mp • Integrare Hotă','system'=>'Brink Flair 325','description'=>'3 dormitoare, 2 băi, living open-space. Sistem Brink Flair 325 cu hotă de bucătărie integrată prin filtru de grăsime dedicat, eliminând complet mirosurile fără pierderi de energie.','photos'=>['https://rhvac.odoo.com/web/image/871-be9bcf9f/photo-1502005097973-6a7082348e28.jpeg']]
  ];
 }
-$data=['logo'=>'','hero'=>'','projects'=>public_default_projects()];
+$data=['logo'=>'','hero'=>'','projects'=>public_default_projects(),'blog'=>[]];
 if(is_file($file)){
  $v=json_decode((string)file_get_contents($file),true);
  if(is_array($v)){
