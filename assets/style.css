@@ -41,3 +41,12 @@
 .gallery-prev:disabled,.gallery-next:disabled{opacity:.35;cursor:default}
 .gallery-caption{position:absolute;bottom:0;left:55px;right:55px;text-align:center;color:#fff;font-size:12px}
 @media(max-width:650px){.gallery-overlay{padding:12px}.gallery-box{height:78vh}.gallery-close{right:0;top:-2px}.gallery-prev{left:0}.gallery-next{right:0}.gallery-image{max-width:calc(100% - 24px)}}
+
+/* Detailed process steps */
+.steps article{grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:start}
+.step-content{min-width:0}
+.step-icon{width:42px;height:42px;color:var(--sage);margin:0 0 13px;display:flex;align-items:center}
+.step-icon svg{display:block;width:40px;height:40px}
+.steps h3{font-size:17px;margin-bottom:9px}
+.steps p{font-size:13px;line-height:1.85;color:#d0dcda}
+@media(max-width:650px){.steps article{grid-template-columns:28px minmax(0,1fr);gap:12px}.step-icon{margin-bottom:10px}.steps p{font-size:12px}}
