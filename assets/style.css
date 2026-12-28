@@ -29,3 +29,15 @@
   .contact{padding:52px 0}
   .contactcard{padding:23px 20px}
 }
+/* Admin-managed images and project gallery */
+.brand-logo{width:39px;height:39px;object-fit:contain;display:block}
+.project-photo{display:block;width:100%;border:0;padding:0;cursor:zoom-in;text-align:left;background-size:cover;background-position:center}
+.project-photo span{pointer-events:none}
+.gallery-overlay{position:fixed;inset:0;z-index:1000;background:#07191eeF;display:flex;align-items:center;justify-content:center;padding:24px}
+.gallery-box{position:relative;width:min(1100px,100%);height:min(82vh,760px);display:flex;align-items:center;justify-content:center}
+.gallery-image{max-width:100%;max-height:calc(100% - 35px);object-fit:contain;box-shadow:0 12px 50px #0008}
+.gallery-close,.gallery-prev,.gallery-next{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:#f5f3ef;color:#183b45;font-size:30px;line-height:1;cursor:pointer}
+.gallery-close{right:0;top:0}.gallery-prev{left:0;top:50%;transform:translateY(-50%)}.gallery-next{right:0;top:50%;transform:translateY(-50%)}
+.gallery-prev:disabled,.gallery-next:disabled{opacity:.35;cursor:default}
+.gallery-caption{position:absolute;bottom:0;left:55px;right:55px;text-align:center;color:#fff;font-size:12px}
+@media(max-width:650px){.gallery-overlay{padding:12px}.gallery-box{height:78vh}.gallery-close{right:0;top:-2px}.gallery-prev{left:0}.gallery-next{right:0}.gallery-image{max-width:calc(100% - 24px)}}
