@@ -45,3 +45,6 @@ function openGallery(photos,start,title){
  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
  document.addEventListener('keydown',keys);render();
 }
+
+/* Contact form submission feedback */
+(()=>{const el=document.querySelector('.process-feedback');if(!el)return;const status=new URLSearchParams(location.search).get('contact');const messages={sent:'Mulțumim! Solicitarea a fost trimisă cu succes.',saved:'Solicitarea a fost salvată. E-mailul nu a putut fi trimis automat, dar datele au ajuns în CRM.',invalid:'Verifică datele introduse și completează un număr de telefon sau o adresă de e-mail validă.',limit:'Ai trimis prea multe solicitări într-un interval scurt. Încearcă mai târziu.',error:'A apărut o eroare. Te rugăm să ne contactezi telefonic.'};if(status&&messages[status]){el.textContent=messages[status];if(status==='sent'||status==='saved')document.querySelector('.process-contact form')?.reset();}});
