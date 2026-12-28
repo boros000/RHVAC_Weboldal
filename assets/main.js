@@ -11,7 +11,10 @@ const button=document.querySelector('.menu');const nav=document.querySelector('n
   if(Array.isArray(content.projects)){
    const grid=document.querySelector('.projects');
    if(grid){
+    grid.classList.add('projects-slider');
     grid.replaceChildren();
+    const track=document.createElement('div');track.className='project-track';
+    const cards=[];
     content.projects.forEach(project=>{
      const photos=Array.isArray(project.photos)?project.photos:[];
      if(!photos.length)return;
@@ -23,8 +26,28 @@ const button=document.querySelector('.menu');const nav=document.querySelector('n
      if(project.description){const desc=document.createElement('p');desc.className='project-description';desc.textContent=project.description;card.append(desc);}
      const gallery=document.createElement('button');gallery.type='button';gallery.className='project-gallery-link';gallery.textContent='Faceți clic pentru a vizualiza galeria foto';gallery.addEventListener('click',()=>openGallery(photos,0,project.title||'Proiect RHVAC'));card.append(gallery);
      photo.addEventListener('click',()=>openGallery(photos,0,project.title||'Proiect RHVAC'));
-     grid.append(card);
+     track.append(card);cards.push(card);
     });
+    grid.append(track);
+    const controls=document.createElement('div');controls.className='project-slider-controls';
+    const prev=document.createElement('button');prev.type='button';prev.className='project-slider-arrow';prev.setAttribute('aria-label','Proiectele anterioare');prev.textContent='←';
+    const next=document.createElement('button');next.type='button';next.className='project-slider-arrow';next.setAttribute('aria-label','Următoarele proiecte');next.textContent='→';
+    controls.append(prev,next);grid.append(controls);
+    let current=0;
+    const visibleCount=()=>window.matchMedia('(max-width: 650px)').matches?1:3;
+    const updateSlider=()=>{
+     const visible=visibleCount();
+     const max=Math.max(0,cards.length-visible);
+     current=Math.min(current,max);
+     const first=cards[0];
+     if(first){const step=first.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||getComputedStyle(track).gap||0);track.style.transform='translateX(-'+(current*step)+'px)';}
+     prev.disabled=current===0;next.disabled=current>=max;
+     controls.hidden=cards.length<=visible;
+    };
+    prev.addEventListener('click',()=>{current=Math.max(0,current-1);updateSlider();});
+    next.addEventListener('click',()=>{current=Math.min(Math.max(0,cards.length-visibleCount()),current+1);updateSlider();});
+    window.addEventListener('resize',updateSlider);
+    updateSlider();
    }
   }
  }catch(error){/* Site-ul rămâne funcțional și fără conținut dinamic. */}
