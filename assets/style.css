@@ -50,3 +50,7 @@
 .steps h3{font-size:17px;margin-bottom:9px}
 .steps p{font-size:13px;line-height:1.85;color:#d0dcda}
 @media(max-width:650px){.steps article{grid-template-columns:28px minmax(0,1fr);gap:12px}.step-icon{margin-bottom:10px}.steps p{font-size:12px}}
+
+/* Keep process icons compact */
+.steps .step-icon{width:28px;height:28px;margin:0 0 10px;flex:0 0 28px}
+.steps .step-icon svg{width:26px;height:26px;max-width:26px;max-height:26px}
