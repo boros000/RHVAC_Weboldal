@@ -80,8 +80,7 @@ if(isset($_GET['calendar'])){
  $s->execute([$first->format('Y-m-d'),$last->format('Y-m-d')]);$byDay=[];
  foreach($s as $task)$byDay[$task['due_at']][]=$task;
  page('Teendők naptára');
- echo '<div class="calendar-toolbar"><a class="button" href="crm.php?calendar=1&amp;month='.h($prev).'">← Előző</a><h1>'.h($first->format('Y')).'. '.h($names[(int)$first->format('n')-1]).'</h1><a class="button" href="crm.php?calendar=1&amp;month='.h($next).'">Következő →</a><a class="calendar-back" href="crm.php">Vissza a CRM-hez</a></div>';
- echo '<div class="calendar-grid">';
+ echo '<div class="lead-modal-overlay"><div class="lead-modal calendar-modal"><div class="detail-top"><a class="crumb" href="crm.php">← CRM</a><span>›</span><b>Teendők naptára</b><a class="detail-close" href="crm.php" aria-label="Ablak bezárása" title="Bezárás">×</a></div><div class="calendar-content"><div class="calendar-toolbar"><a class="button" href="crm.php?calendar=1&amp;month='.h($prev).'">← Előző</a><h1>'.h($first->format('Y')).'. '.h($names[(int)$first->format('n')-1]).'</h1><a class="button" href="crm.php?calendar=1&amp;month='.h($next).'">Következő →</a></div><div class="calendar-grid">';
  foreach($days as $day)echo '<div class="calendar-weekday">'.h($day).'</div>';
  for($day=$start;$day<=$end;$day=$day->modify('+1 day')){
   $key=$day->format('Y-m-d');$outside=$day->format('m')!==$first->format('m');
@@ -89,7 +88,7 @@ if(isset($_GET['calendar'])){
   foreach($byDay[$key]??[] as $task)echo '<a class="calendar-task" href="crm.php?id='.(int)$task['lead_id'].'" title="Lead megnyitása"><b>'.h($task['title']).'</b><span>'.h($task['customer_name']).' · '.h($task['subject']).'</span></a>';
   echo '</div>';
  }
- echo '</div><p class="calendar-note">A naptár a nyitott, határidővel rendelkező teendőket mutatja. A teendőre kattintva megnyílik a hozzá tartozó lead adatlapja.</p>';
+ echo '</div><p class="calendar-note">A naptár a nyitott, határidővel rendelkező teendőket mutatja. A teendőre kattintva megnyílik a hozzá tartozó lead adatlapja.</p></div></div></div>';
  endpage();exit;
 }
 page('CRM – Érdeklődők');echo '<div class="stats"><div class="card"><small>Leadek</small><strong>'.$all.'</strong></div><div class="card"><small>Nyitott teendők</small><strong><a class="task-count-link" href="crm.php?calendar=1">'.$tasks.'</a></strong></div></div><div class="toolbar"><form method="get"><input name="q" value="'.h($q).'" placeholder="Keresés név, telefon, e-mail alapján"><button>Keresés</button></form></div><div class="kanban">';
