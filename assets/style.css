@@ -184,3 +184,18 @@
   #proces .twocol>.steps{order:1;width:100%;margin-top:24px}
   #proces .twocol>.process-contact{order:2;width:100%;margin-top:28px}
 }
+
+/* Direct contact alternatives beneath the website form */
+#proces .contact-alternatives{margin-top:22px;padding-top:19px;border-top:1px solid #dce2dc;display:grid;gap:10px}
+#proces .contact-alternatives-title{margin:0 0 2px;color:#64777a;font-size:12px;font-weight:600}
+#proces .contact-option{display:flex;align-items:center;gap:13px;padding:12px 13px;border:1px solid #dfe4de;border-radius:7px;background:#fff;color:#183b45;transition:border-color .18s,transform .18s,box-shadow .18s}
+#proces .contact-option:hover{border-color:#65a69a;transform:translateY(-1px);box-shadow:0 5px 14px rgba(24,59,69,.08)}
+#proces .contact-option-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#e8f1ed;color:#2c7168}
+#proces .contact-option-icon svg{width:23px;height:23px}
+#proces .contact-option>span:nth-child(2){display:grid;gap:3px;min-width:0}
+#proces .contact-option small{font-size:10px;color:#7a8984}
+#proces .contact-option strong{font:700 14px Manrope,sans-serif;overflow-wrap:anywhere}
+#proces .phone-option .contact-option-icon{width:48px;height:48px;flex-basis:48px}
+#proces .phone-option .contact-option-icon svg{width:28px;height:28px}
+#proces .contact-option-arrow{margin-left:auto;color:#65a69a;font-size:18px}
+@media(max-width:650px){#proces .contact-alternatives{margin-top:19px;padding-top:16px}#proces .contact-option{padding:11px 12px}}
