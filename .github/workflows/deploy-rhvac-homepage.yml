@@ -8,6 +8,7 @@ on:
     paths:
       - 'index.html'
       - 'content-feed.php'
+      - 'contact-submit.php'
       - 'assets/**'
       - '.github/workflows/deploy-rhvac-homepage.yml'
 
