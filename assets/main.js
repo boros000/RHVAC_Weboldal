@@ -18,8 +18,9 @@ const button=document.querySelector('.menu');const nav=document.querySelector('n
     content.projects.forEach(project=>{
      const photos=Array.isArray(project.photos)?project.photos:[];
      if(!photos.length)return;
+     const mainPhoto=photos.includes(project.main_photo)?project.main_photo:photos[0];
      const card=document.createElement('article');card.className='project';
-     const photo=document.createElement('button');photo.type='button';photo.className='photo project-photo';photo.style.backgroundImage='url("'+imageUrl(photos[0])+'")';photo.setAttribute('aria-label','Fotók megnyitása: '+(project.title||'Projekt'));
+     const photo=document.createElement('button');photo.type='button';photo.className='photo project-photo';photo.style.backgroundImage='url("'+imageUrl(mainPhoto)+'")';photo.setAttribute('aria-label','Fotók megnyitása: '+(project.title||'Projekt'));
      const label=document.createElement('span');label.textContent=project.location||'RHVAC · REFERINȚĂ';photo.append(label);
      const title=document.createElement('h3');title.textContent=project.title||'Proiect RHVAC';card.append(photo,title);
      if(project.meta||project.system){const meta=document.createElement('p');meta.className='project-meta';meta.textContent=project.meta||project.system;card.append(meta);}
