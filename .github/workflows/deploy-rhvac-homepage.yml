@@ -2,6 +2,13 @@ name: Deploy RHVAC homepage to cPanel
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/rhvac-homepage-v1
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - '.github/workflows/deploy-rhvac-homepage.yml'
 
 permissions:
   contents: read
