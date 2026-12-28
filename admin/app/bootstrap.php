@@ -30,7 +30,7 @@ function page(string $title): void {
 }
 function endpage(): void { echo '</section><footer>RHVAC · Operations</footer></main></body></html>'; }
 function mail_rhvac(string $to,string $subject,string $body): bool {
- $c=cfg();$from=(string)($c['mail_from']??'');
+ $c=cfg();$from=trim((string)($c['mail_from']??''));if($from==='')$from='office@rhvac.ro';
  if(!filter_var($to,FILTER_VALIDATE_EMAIL)||!filter_var($from,FILTER_VALIDATE_EMAIL))return false;
  $headers="From: RHVAC <{$from}>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
  return @mail($to,'=?UTF-8?B?'.base64_encode($subject).'?=',$body,$headers);
