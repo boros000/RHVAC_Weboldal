@@ -177,3 +177,15 @@ footer{background:#F5F3EF;color:#64777B;border-top-color:#DEDCD4}
 .calendar-day{min-height:130px;background:#F5F3EF;padding:8px;min-width:0}.calendar-day.outside{background:#EEEAE1}.calendar-date{font-size:12px;font-weight:700;color:#183B45;margin-bottom:7px}
 .calendar-task{display:block;background:#E2EEE9;border-left:3px solid #65A69A;border-radius:3px;padding:6px 7px;margin:0 0 5px;color:#183B45;overflow-wrap:anywhere}.calendar-task:hover{background:#D2E5DD}.calendar-task b,.calendar-task span{display:block;font-size:11px;line-height:1.35}.calendar-task span{color:#64777B;margin-top:2px}.calendar-note{font-size:12px;color:#64777B;margin-top:12px}
 @media(max-width:760px){.calendar-toolbar{gap:8px}.calendar-toolbar h1{font-size:18px;order:-1;width:100%}.calendar-toolbar .calendar-back{margin-left:0}.calendar-grid{grid-template-columns:repeat(7,minmax(92px,1fr));overflow-x:auto}.calendar-day{min-height:105px;padding:5px}.calendar-weekday{padding:7px 3px;font-size:10px}.calendar-task b,.calendar-task span{font-size:10px}}
+
+
+/* Task calendar popup and lead detail close control */
+.detail-top{position:relative}
+.detail-top .detail-close{margin-left:auto;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:#183B45;font-size:26px;font-weight:700;line-height:1;border:1px solid #B9B7AF;border-radius:4px;background:#EAE5DA}
+.detail-top .detail-close:hover{background:#DED8CB;color:#102C34}
+.calendar-modal{width:min(1280px,100%)}
+.calendar-modal .calendar-content{padding:20px 24px 24px}
+.calendar-modal .calendar-toolbar{margin:0 0 16px}
+.calendar-modal .calendar-toolbar .button{margin:0}
+.calendar-modal .calendar-toolbar h1{flex:1;text-align:center}
+@media(max-width:760px){.calendar-modal .calendar-content{padding:12px}.calendar-modal .calendar-toolbar h1{order:0;width:auto}.calendar-modal .calendar-toolbar{gap:7px}.calendar-modal .calendar-toolbar h1{font-size:16px}}
