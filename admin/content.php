@@ -19,7 +19,7 @@ function content_data(string $file): array {
  $v=json_decode((string)file_get_contents($file),true);
  if(!is_array($v)) return $defaults;
  $data=array_merge($defaults,$v);
- if(!array_key_exists('projects_initialized',$v) && empty($v['projects'])) $data['projects']=default_projects();
+ if(!array_key_exists('projects_initialized',$v)) { $existing=is_array($data['projects'])?$data['projects']:[]; $ids=array_column($existing,'id'); foreach(default_projects() as $seed){if(!in_array($seed['id'],$ids,true)) $existing[]=$seed;} $data['projects']=$existing; }
  return $data;
 }
 function save_content(string $file,array $data): void {
