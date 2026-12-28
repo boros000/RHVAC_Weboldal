@@ -25,7 +25,8 @@ function check_token(): void { if(!hash_equals(token(),(string)($_POST['csrf']??
 function msg(string $s): void { $_SESSION['msg']=$s; }
 function page(string $title): void {
  $m=$_SESSION['msg']??'';unset($_SESSION['msg']);
- echo '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'.h($title).' – RHVAC Operations</title><link rel="stylesheet" href="assets/crm.css"></head><body><aside><b class="brand">RHVAC <i>OPERATIONS</i></b><nav><a href="index.html">← Operations főoldal</a><a href="crm.php">CRM – Érdeklődők</a><a href="crm.php?new=1">+ Új érdeklődő</a><a href="settings.php">E-mail beállítások</a></nav></aside><main><header>'.h($title).'<span>Operations</span></header><section class="content">'.($m?'<div class="notice">'.h($m).'</div>':'');
+ $isCrmHome=($title==='CRM – Érdeklődők');
+ echo '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'.h($title).' – RHVAC Operations</title><link rel="stylesheet" href="assets/crm.css"></head><body><main><header class="app-header"><a class="header-back" href="index.html" aria-label="Vissza az Operations főoldalra">←</a><strong class="header-title">'.h($title).'</strong>'.($isCrmHome?'<a class="button header-new" href="crm.php?new=1">+ Lead</a>':'').'</header><section class="content">'.($m?'<div class="notice">'.h($m).'</div>':'');
 }
 function endpage(): void { echo '</section><footer>RHVAC · Operations</footer></main></body></html>'; }
 function mail_rhvac(string $to,string $subject,string $body): bool {
