@@ -1,5 +1,5 @@
 <?php
-require __DIR__.'/app/bootstrap.php';auth();$p=db();
+require __DIR__.'/app/bootstrap.php';$p=db();
 $statuses=['uj'=>'Új','telefonos'=>'Telefonos egyeztetés','felmeres'=>'Helyszíni felmérés','tervezes'=>'Tervezés / méretezés','ajanlat'=>'Ajánlat elküldve','elfogadva'=>'Elfogadva','elutasitva'=>'Elutasítva','kivitelezes'=>'Kivitelezés','lezarva'=>'Lezárva'];
 if($_SERVER['REQUEST_METHOD']==='POST'){
  check_token();$act=$_POST['action']??'';
