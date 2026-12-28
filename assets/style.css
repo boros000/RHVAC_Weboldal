@@ -199,3 +199,15 @@
 #proces .phone-option .contact-option-icon svg{width:28px;height:28px}
 #proces .contact-option-arrow{margin-left:auto;color:#65a69a;font-size:18px}
 @media(max-width:650px){#proces .contact-alternatives{margin-top:19px;padding-top:16px}#proces .contact-option{padding:11px 12px}}
+
+/* Reference project cards */
+.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.project{min-width:0}
+.project .photo,.project:first-child .photo{height:270px;width:100%;border:0;padding:0;cursor:zoom-in;background-color:#e3e7e4}
+.project h3{margin:0 0 9px}
+.project .project-meta{font-size:12px;font-weight:700;color:var(--sage2);margin:0 0 11px}
+.project .project-description{font-size:13px;line-height:1.85;color:var(--muted);margin:0 0 14px}
+.project-gallery-link{padding:0;border:0;border-bottom:1px solid var(--sage);border-radius:0;background:transparent;color:var(--ink);font:700 11px "DM Sans",sans-serif;cursor:pointer;text-align:left}
+.project-gallery-link:hover{background:transparent;color:var(--sage2)}
+.project-photo:after{pointer-events:none}
+@media(max-width:650px){.projects{grid-template-columns:1fr;gap:28px}.project .photo,.project:first-child .photo{height:230px}}
