@@ -122,3 +122,14 @@ td small,.activity small{display:block;color:#929aa4}
 .lead-modal label{color:#555;font-weight:500}
 .lead-modal button,.lead-modal .button{border-radius:3px}
 @media(max-width:760px){.kanban{display:flex;overflow-x:auto}.stage-column{flex:0 0 84vw;min-height:60vh}.lead-modal-overlay{padding:8px}.lead-modal{max-height:calc(100vh - 16px)}.lead-modal .columns{grid-template-columns:1fr}.lead-modal .columns>.card{border-right:0;border-bottom:1px solid #e7e7e7;padding:16px}.lead-modal>.card{padding:16px}.lead-modal .detail-top{padding:12px 16px}}
+
+
+/* Compact top navigation: CRM back link and primary action */
+aside{display:none!important}
+main{margin-left:0!important}
+.app-header{height:58px;padding:0 26px;display:flex;align-items:center;justify-content:flex-start;gap:14px;background:#fff;border-bottom:1px solid #dedede}
+.app-header .header-back{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ddd;border-radius:3px;color:#666;font-size:20px;line-height:1}
+.app-header .header-back:hover{background:#f5f5f5;color:#714b67}
+.app-header .header-title{font-size:15px;font-weight:600;color:#444}
+.app-header .header-new{margin-left:auto;background:#714b67;border-color:#714b67}
+@media(max-width:760px){.app-header{padding:0 14px;gap:10px}.app-header .header-title{font-size:14px}}
