@@ -68,6 +68,30 @@ if(isset($_GET['id'])){
 }
 $q=trim($_GET['q']??'');$sql='SELECT l.*,c.name,c.phone,c.email FROM leads l JOIN customers c ON c.id=l.customer_id';$args=[];if($q!==''){$sql.=' WHERE c.name LIKE ? OR c.phone LIKE ? OR c.email LIKE ? OR l.subject LIKE ?';$v='%'.$q.'%';$args=[$v,$v,$v,$v];}$sql.=' ORDER BY l.id DESC LIMIT 250';$s=$p->prepare($sql);$s->execute($args);$rows=$s->fetchAll();
 $all=count($rows);$tasks=(int)$p->query('SELECT COUNT(*) FROM tasks WHERE done=0')->fetchColumn();
-page('CRM – Érdeklődők');echo '<div class="stats"><div class="card"><small>Leadek</small><strong>'.$all.'</strong></div><div class="card"><small>Nyitott teendők</small><strong>'.$tasks.'</strong></div></div><div class="toolbar"><form method="get"><input name="q" value="'.h($q).'" placeholder="Keresés név, telefon, e-mail alapján"><button>Keresés</button></form></div><div class="kanban">';
+if(isset($_GET['calendar'])){
+ $month=(string)($_GET['month']??date('Y-m'));
+ if(!preg_match('/^\d{4}-\d{2}$/',$month))$month=date('Y-m');
+ $first=DateTimeImmutable::createFromFormat('!Y-m-d',$month.'-01')?:new DateTimeImmutable('first day of this month');
+ $prev=$first->modify('-1 month')->format('Y-m');$next=$first->modify('+1 month')->format('Y-m');
+ $last=$first->modify('last day of this month');$start=$first->modify('monday this week');$end=$last->modify('sunday this week');
+ $names=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+ $days=['H','K','Sze','Cs','P','Szo','V'];
+ $s=$p->prepare("SELECT t.id,t.title,t.due_at,l.id AS lead_id,l.subject,c.name AS customer_name FROM tasks t JOIN leads l ON l.id=t.lead_id JOIN customers c ON c.id=l.customer_id WHERE t.done=0 AND t.due_at>=? AND t.due_at<=? ORDER BY t.due_at,t.id");
+ $s->execute([$first->format('Y-m-d'),$last->format('Y-m-d')]);$byDay=[];
+ foreach($s as $task)$byDay[$task['due_at']][]=$task;
+ page('Teendők naptára');
+ echo '<div class="calendar-toolbar"><a class="button" href="crm.php?calendar=1&amp;month='.h($prev).'">← Előző</a><h1>'.h($first->format('Y')).'. '.h($names[(int)$first->format('n')-1]).'</h1><a class="button" href="crm.php?calendar=1&amp;month='.h($next).'">Következő →</a><a class="calendar-back" href="crm.php">Vissza a CRM-hez</a></div>';
+ echo '<div class="calendar-grid">';
+ foreach($days as $day)echo '<div class="calendar-weekday">'.h($day).'</div>';
+ for($day=$start;$day<=$end;$day=$day->modify('+1 day')){
+  $key=$day->format('Y-m-d');$outside=$day->format('m')!==$first->format('m');
+  echo '<div class="calendar-day'.($outside?' outside':'').'"><div class="calendar-date">'.h($day->format('j')).'</div>';
+  foreach($byDay[$key]??[] as $task)echo '<a class="calendar-task" href="crm.php?id='.(int)$task['lead_id'].'" title="Lead megnyitása"><b>'.h($task['title']).'</b><span>'.h($task['customer_name']).' · '.h($task['subject']).'</span></a>';
+  echo '</div>';
+ }
+ echo '</div><p class="calendar-note">A naptár a nyitott, határidővel rendelkező teendőket mutatja. A teendőre kattintva megnyílik a hozzá tartozó lead adatlapja.</p>';
+ endpage();exit;
+}
+page('CRM – Érdeklődők');echo '<div class="stats"><div class="card"><small>Leadek</small><strong>'.$all.'</strong></div><div class="card"><small>Nyitott teendők</small><strong><a class="task-count-link" href="crm.php?calendar=1">'.$tasks.'</a></strong></div></div><div class="toolbar"><form method="get"><input name="q" value="'.h($q).'" placeholder="Keresés név, telefon, e-mail alapján"><button>Keresés</button></form></div><div class="kanban">';
 foreach($stages as $stage){$items=array_values(array_filter($rows,fn($r)=>($r['stage']??'Stg0')===$stage));echo '<section class="stage-column"><h2>'.h($stage).' <small>'.count($items).'</small></h2>';foreach($items as $r){echo '<a class="lead-card" href="crm.php?id='.(int)$r['id'].'"><b>'.h($r['subject']).'</b><span>'.h($r['name']).'</span><span class="contact">'.h($r['phone']?:$r['email']).'</span><span class="project-value">'.number_format((float)($r['project_value']??0),2,',',' ').' RON</span><p>'.h($r['current_state']??'').'</p></a>';}echo '</section>';}
 echo '</div>';endpage();
