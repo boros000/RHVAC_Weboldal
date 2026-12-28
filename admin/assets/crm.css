@@ -168,3 +168,12 @@ label{color:#35383B}
 .lead-modal .activity{border-bottom-color:#E4E0D7}
 .file-row{border-top-color:#E4E0D7}
 footer{background:#F5F3EF;color:#64777B;border-top-color:#DEDCD4}
+
+
+/* Monthly task calendar */
+.task-count-link{color:inherit;text-decoration:none;border-bottom:2px solid #65A69A}.task-count-link:hover{color:#528F84}
+.calendar-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 18px}.calendar-toolbar h1{font-size:21px;font-weight:600;margin:0;color:#183B45;text-transform:capitalize}.calendar-toolbar .calendar-back{margin-left:auto;color:#183B45;font-weight:600}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#DEDCD4;border:1px solid #DEDCD4;border-radius:4px;overflow:hidden}.calendar-weekday{background:#EAE5DA;padding:10px;text-align:center;font-size:12px;font-weight:700;color:#183B45}
+.calendar-day{min-height:130px;background:#F5F3EF;padding:8px;min-width:0}.calendar-day.outside{background:#EEEAE1}.calendar-date{font-size:12px;font-weight:700;color:#183B45;margin-bottom:7px}
+.calendar-task{display:block;background:#E2EEE9;border-left:3px solid #65A69A;border-radius:3px;padding:6px 7px;margin:0 0 5px;color:#183B45;overflow-wrap:anywhere}.calendar-task:hover{background:#D2E5DD}.calendar-task b,.calendar-task span{display:block;font-size:11px;line-height:1.35}.calendar-task span{color:#64777B;margin-top:2px}.calendar-note{font-size:12px;color:#64777B;margin-top:12px}
+@media(max-width:760px){.calendar-toolbar{gap:8px}.calendar-toolbar h1{font-size:18px;order:-1;width:100%}.calendar-toolbar .calendar-back{margin-left:0}.calendar-grid{grid-template-columns:repeat(7,minmax(92px,1fr));overflow-x:auto}.calendar-day{min-height:105px;padding:5px}.calendar-weekday{padding:7px 3px;font-size:10px}.calendar-task b,.calendar-task span{font-size:10px}}
