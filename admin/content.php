@@ -1,5 +1,6 @@
 <?php
 require __DIR__.'/app/bootstrap.php';
+if(empty($_SESSION['uid'])){header('Location: login.php');exit;}
 $dataFile=RH_PRIVATE.'/website-content.json';
 $imageDir=dirname(__DIR__).'/images';
 $imageUrl='/images/';
