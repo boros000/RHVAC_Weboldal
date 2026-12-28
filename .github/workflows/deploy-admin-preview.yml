@@ -3,7 +3,7 @@ name: Deploy RHVAC Operations + CRM preview to cPanel
 on:
   push:
     branches:
-      - feature/rhvac-crm-v1
+      - feature/rhvac-crm-v1\n      - feature/rhvac-homepage-v1
     paths:
       - 'admin/**'
       - '.github/workflows/deploy-admin-preview.yml'
