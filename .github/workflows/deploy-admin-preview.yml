@@ -1,0 +1,35 @@
+name: Deploy RHVAC Operations + CRM preview to cPanel
+
+on:
+  push:
+    branches:
+      - feature/rhvac-crm-v1
+    paths:
+      - 'admin/**'
+      - '.github/workflows/deploy-admin-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy Operations and CRM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Deploy admin to cPanel over explicit FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.ADMIN_FTP_SERVER }}
+          username: ${{ secrets.ADMIN_FTP_USERNAME }}
+          password: ${{ secrets.ADMIN_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./admin/
+          server-dir: /
+          exclude: |
+            **/.git*
+            **/.git*/**
