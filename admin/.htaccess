@@ -1,5 +1,5 @@
 Options -Indexes
-DirectoryIndex crm.php index.html
+DirectoryIndex index.html crm.php
 <FilesMatch "^(\.env|.*\.(sqlite|sqlite3|db|log|ini))$">
 Require all denied
 </FilesMatch>
