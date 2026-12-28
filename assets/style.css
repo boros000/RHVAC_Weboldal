@@ -58,3 +58,19 @@
 /* Final size override for all four icons in the Cum lucram section */
 #proces .steps .step-content .step-icon{display:inline-flex!important;width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;margin:0 0 8px!important;overflow:hidden!important;flex:0 0 24px!important}
 #proces .steps .step-content .step-icon svg{display:block!important;width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;min-height:24px!important;max-height:24px!important}
+
+/* Contact form inside the Cum lucram section */
+.process-contact{margin-top:30px;padding:24px;background:#21464d;border:1px solid #ffffff24;border-radius:4px}
+.process-contact h3{font:700 19px Manrope;margin:0 0 8px;color:#fff}
+.process-contact>p{font-size:12px;line-height:1.7;color:#d0dcda;margin:0 0 20px}
+.process-contact form{display:grid;gap:12px}
+.process-contact label{display:grid;gap:6px;color:#e3ece9;font-size:11px;font-weight:600}
+.process-contact input,.process-contact select,.process-contact textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #ffffff35;border-radius:3px;background:#f5f3ef;color:#183b45;font:13px "DM Sans",sans-serif}
+.process-contact textarea{resize:vertical}
+.process-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.process-submit{border:0;border-radius:3px;background:var(--sage);color:#12353b;padding:14px 18px;font:700 13px "DM Sans",sans-serif;cursor:pointer}
+.process-submit:hover{background:#83b8ad}
+.process-privacy{font-size:10px;line-height:1.6;color:#c5d2ce;margin:0}
+.form-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.process-feedback{font-size:12px;color:#fff}
+@media(max-width:650px){.process-contact{margin-top:24px;padding:19px 16px}.process-form-row{grid-template-columns:1fr}}
