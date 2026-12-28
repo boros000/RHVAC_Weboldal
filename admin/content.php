@@ -71,7 +71,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     }
    }
    if(!$photos) throw new RuntimeException('Válassz legalább egy projektképet.');
-   $data['projects'][]=['id'=>bin2hex(random_bytes(8)),'title'=>$title,'location'=>trim((string)($_POST['location']??'')),'meta'=>trim((string)($_POST['meta']??'')),'description'=>trim((string)($_POST['description']??'')),'system'=>trim((string)($_POST['system']??'')),'photos'=>$photos];
+   $data['projects'][]=['id'=>bin2hex(random_bytes(8)),'title'=>$title,'location'=>trim((string)($_POST['location']??'')),'meta'=>trim((string)($_POST['meta']??'')),'description'=>trim((string)($_POST['description']??'')),'system'=>trim((string)($_POST['system']??'')),'photos'=>$photos,'main_photo'=>$photos[0]];
    save_content($dataFile,$data);msg('A projekt és a képei mentve.');
   } elseif($action==='update_project'){
    $id=(string)($_POST['project_id']??'');$found=false;
@@ -105,13 +105,23 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    unset($project);
    if(!$found) throw new RuntimeException('A projekt nem található.');
    save_content($dataFile,$data);msg('Az új projektképek feltöltve.');
+  } elseif($action==='set_main_photo'){
+   $id=(string)($_POST['project_id']??'');$photoIndex=filter_var($_POST['photo_index']??null,FILTER_VALIDATE_INT);$found=false;
+   foreach($data['projects'] as &$project){
+    if(($project['id']??'')!==$id) continue;
+    if($photoIndex===false||!isset($project['photos'][$photoIndex])) throw new RuntimeException('A kép nem található.');
+    $project['main_photo']=(string)$project['photos'][$photoIndex];$found=true;break;
+   }
+   unset($project);
+   if(!$found) throw new RuntimeException('A projekt nem található.');
+   save_content($dataFile,$data);msg('A főfotó frissítve.');
   } elseif($action==='delete_project_photo'){
    $id=(string)($_POST['project_id']??'');$photoIndex=filter_var($_POST['photo_index']??null,FILTER_VALIDATE_INT);$found=false;
    foreach($data['projects'] as &$project){
     if(($project['id']??'')!==$id) continue;
     if($photoIndex===false||!isset($project['photos'][$photoIndex])) throw new RuntimeException('A kép nem található.');
     $photo=(string)$project['photos'][$photoIndex];remove_image($photo,$imageDir);
-    array_splice($project['photos'],$photoIndex,1);$found=true;break;
+    array_splice($project['photos'],$photoIndex,1);if(($project['main_photo']??'')===$photo){$project['main_photo']=$project['photos'][0]??'';}$found=true;break;
    }
    unset($project);
    if(!$found) throw new RuntimeException('A projekt nem található.');
@@ -143,7 +153,7 @@ echo '<style>
 .website-content .project-card-head strong{font-size:13px}
 .website-content .project-card-body{padding:16px 18px}
 .website-content .project-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;margin:10px 0 15px}
-.website-content .project-photo{position:relative}
+.website-content .project-photo{position:relative;min-width:0}.website-content .project-photo img{height:110px}.website-content .main-photo-choice{display:flex;align-items:center;gap:5px;margin:6px 0;font-size:11px;color:#183B45}.website-content .main-photo-choice input{margin:0;width:auto}
 .website-content .project-photo img{width:100%;height:100px;object-fit:cover;border-radius:4px;border:1px solid #e5e7eb;display:block}
 .website-content .project-photo form{margin-top:5px}
 .website-content .project-photo button{width:100%;padding:5px 7px;font-size:11px;background:#b75a5a;border-color:#b75a5a}
@@ -169,8 +179,8 @@ foreach($data['projects'] as $project){
  echo '<div class="formgrid"><div><label>Kép fölötti felirat<input name="location" value="'.h($project['location']??'').'"></label></div><div><label>Rövid kiemelés / rendszer<input name="meta" value="'.h($project['meta']??$project['system']??'').'"></label></div></div>';
  echo '<label>Berendezés / márka (opcionális)<input name="system" value="'.h($project['system']??'').'"></label><label>Projekt leírása<textarea name="description" rows="4">'.h($project['description']??'').'</textarea></label><button class="button">Szövegek mentése</button></form>';
  echo '<div class="project-photos">';
- foreach($photos as $photoIndex=>$photo){$photo=(string)$photo;
-  echo '<div class="project-photo"><img src="'.h(project_image_url($photo,$imageUrl)).'" alt="Projektfotó"><form method="post" onsubmit="return confirm(\'Biztosan törlöd ezt a képet?\')"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="delete_project_photo"><input type="hidden" name="project_id" value="'.h($id).'"><input type="hidden" name="photo_index" value="'.(int)$photoIndex.'"><button class="button">Kép törlése</button></form></div>';
+ foreach($photos as $photoIndex=>$photo){$photo=(string)$photo;$isMain=($project['main_photo']??($photos[0]??''))===$photo;
+  echo '<div class="project-photo"><img src="'.h(project_image_url($photo,$imageUrl)).'" alt="Projektfotó"><form method="post"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="set_main_photo"><input type="hidden" name="project_id" value="'.h($id).'"><input type="hidden" name="photo_index" value="'.(int)$photoIndex.'"><label class="main-photo-choice"><input type="radio" name="main_photo_choice" '.($isMain?'checked':'').' onchange="this.form.submit()"> Főfotó</label></form><form method="post" onsubmit="return confirm(\'Biztosan törlöd ezt a képet?\')"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="delete_project_photo"><input type="hidden" name="project_id" value="'.h($id).'"><input type="hidden" name="photo_index" value="'.(int)$photoIndex.'"><button class="button">Kép törlése</button></form></div>';
  }
  echo '</div><form class="upload-row" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="add_project_photos"><input type="hidden" name="project_id" value="'.h($id).'"><label>További képek feltöltése<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple required></label><button class="button">Képek feltöltése</button></form>';
  echo '<form method="post" style="margin-top:12px" onsubmit="return confirm(\'Biztosan törlöd a teljes projektet?\')"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="delete_project"><input type="hidden" name="project_id" value="'.h($id).'"><button class="button danger-button">Projekt törlése</button></form>';
