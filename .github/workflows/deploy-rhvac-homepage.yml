@@ -7,6 +7,7 @@ on:
       - feature/rhvac-homepage-v1
     paths:
       - 'index.html'
+      - 'content-feed.php'
       - 'assets/**'
       - '.github/workflows/deploy-rhvac-homepage.yml'
 
