@@ -176,3 +176,11 @@
   #proces .process-contact h3{font-size:21px}
   #proces .process-form-row{grid-template-columns:1fr}
 }
+
+/* Mobile process order: intro, four steps, then contact form */
+@media(max-width:650px){
+  #proces .twocol{display:flex;flex-direction:column;gap:0}
+  #proces .twocol>div:first-child{display:contents}
+  #proces .twocol>.steps{order:1;width:100%;margin-top:24px}
+  #proces .twocol>.process-contact{order:2;width:100%;margin-top:28px}
+}
