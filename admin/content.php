@@ -13,8 +13,13 @@ function default_projects(): array {
   ['id'=>'ref-casa-135-mp','title'=>'Casă Unifamilială 135 mp (Parter)','location'=>'LOCUINȚĂ · 135 MP','meta'=>'135 mp • Integrare Hotă','system'=>'Brink Flair 325','description'=>'3 dormitoare, 2 băi, living open-space. Sistem Brink Flair 325 cu hotă de bucătărie integrată prin filtru de grăsime dedicat, eliminând complet mirosurile fără pierderi de energie.','photos'=>['https://rhvac.odoo.com/web/image/871-be9bcf9f/photo-1502005097973-6a7082348e28.jpeg']]
  ];
 }
+function blog_slug(string $value): string {
+ $value=iconv('UTF-8','ASCII//TRANSLIT//IGNORE',$value)?:$value;
+ $value=strtolower($value);$value=preg_replace('/[^a-z0-9]+/','-',$value)??'';
+ return trim($value,'-');
+}
 function content_data(string $file): array {
- $defaults=['logo'=>'','hero'=>'','projects'=>default_projects(),'projects_initialized'=>false];
+ $defaults=['logo'=>'','hero'=>'','projects'=>default_projects(),'blog'=>[],'projects_initialized'=>false];
  if(!is_file($file)) return $defaults;
  $v=json_decode((string)file_get_contents($file),true);
  if(!is_array($v)) return $defaults;
@@ -60,6 +65,34 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    $data[$kind]=$new;
    save_content($dataFile,$data);
    msg($kind==='logo'?'A logó frissítve.':'A főoldali háttérkép frissítve.');
+  } elseif($action==='add_blog'){
+   $title=trim((string)($_POST['title']??''));$body=trim((string)($_POST['body']??''));$excerpt=trim((string)($_POST['excerpt']??''));
+   if($title===''||$body===''||$excerpt==='') throw new RuntimeException('A cím, a rövid leírás és a teljes cikk kötelező.');
+   $slug=blog_slug(trim((string)($_POST['slug']??''))?:$title);if($slug==='') throw new RuntimeException('Adj meg érvényes URL-azonosítót.');
+   foreach(($data['blog']??[]) as $item) if(($item['slug']??'')===$slug) throw new RuntimeException('Ez az URL-azonosító már használatban van.');
+   $cover=store_image($_FILES['cover']??[],$imageDir);
+   $data['blog'][]=['id'=>bin2hex(random_bytes(8)),'title'=>$title,'slug'=>$slug,'excerpt'=>$excerpt,'body'=>$body,'seo_title'=>trim((string)($_POST['seo_title']??'')),'seo_description'=>trim((string)($_POST['seo_description']??'')),'cover'=>$cover,'published'=>isset($_POST['published']),'created_at'=>date(DATE_ATOM),'updated_at'=>date(DATE_ATOM)];
+   save_content($dataFile,$data);msg('A blogcikk mentve.');
+  } elseif($action==='update_blog'){
+   $id=(string)($_POST['blog_id']??'');$found=false;
+   foreach($data['blog'] as &$item){
+    if(($item['id']??'')!==$id) continue;
+    $title=trim((string)($_POST['title']??''));$body=trim((string)($_POST['body']??''));$excerpt=trim((string)($_POST['excerpt']??''));
+    if($title===''||$body===''||$excerpt==='') throw new RuntimeException('A cím, a rövid leírás és a teljes cikk kötelező.');
+    $slug=blog_slug(trim((string)($_POST['slug']??''))?:$title);
+    foreach(($data['blog']??[]) as $other) if(($other['id']??'')!==$id&&($other['slug']??'')===$slug) throw new RuntimeException('Ez az URL-azonosító már használatban van.');
+    $item['title']=$title;$item['slug']=$slug;$item['excerpt']=$excerpt;$item['body']=$body;
+    $item['seo_title']=trim((string)($_POST['seo_title']??''));$item['seo_description']=trim((string)($_POST['seo_description']??''));
+    $item['published']=isset($_POST['published']);$item['updated_at']=date(DATE_ATOM);
+    if(isset($_FILES['cover'])&&($_FILES['cover']['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE){$new=store_image($_FILES['cover'],$imageDir);remove_image((string)($item['cover']??''),$imageDir);$item['cover']=$new;}
+    $found=true;break;
+   }
+   unset($item);if(!$found) throw new RuntimeException('A blogcikk nem található.');
+   save_content($dataFile,$data);msg('A blogcikk frissítve.');
+  } elseif($action==='delete_blog'){
+   $id=(string)($_POST['blog_id']??'');
+   foreach(($data['blog']??[]) as $i=>$item) if(($item['id']??'')===$id){remove_image((string)($item['cover']??''),$imageDir);array_splice($data['blog'],$i,1);break;}
+   save_content($dataFile,$data);msg('A blogcikk törölve.');
   } elseif($action==='add_project'){
    $title=trim((string)($_POST['title']??''));
    if($title==='') throw new RuntimeException('A projekt címe kötelező.');
@@ -189,6 +222,17 @@ foreach($data['projects'] as $project){
  echo '<form method="post" style="margin-top:12px" onsubmit="return confirm(\'Biztosan törlöd a teljes projektet?\')"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="delete_project"><input type="hidden" name="project_id" value="'.h($id).'"><button class="button danger-button">Projekt törlése</button></form>';
  echo '</div></article>';
 }
-echo '</div><div class="card"><h2>Új referencia-projekt</h2><p class="muted">Adj hozzá egy projektet és tölts fel egy vagy több fotót.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="add_project"><label>Projekt címe<input name="title" required placeholder="Casă unifamilială"></label><div class="formgrid"><div><label>Kép fölötti felirat<input name="location" placeholder="LOCUINȚĂ · 150 MP"></label></div><div><label>Rövid kiemelés / rendszer<input name="meta" placeholder="150 mp • Brink Flair"></label></div></div><label>Berendezés / márka<input name="system" placeholder="Brink Flair 325"></label><label>Projekt leírása<textarea name="description" rows="3"></textarea></label><label>Projektfotók<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple required></label><button class="button">Projekt hozzáadása</button></form></div>';
+echo '</div><div class="section-title"><h2>Blogcikkek</h2><span class="muted">A publikált cikkek megjelennek a főoldali Blog részen.</span></div><div class="project-grid">';
+foreach(($data['blog']??[]) as $item){
+ $bid=(string)($item['id']??'');$cover=(string)($item['cover']??'');
+ echo '<article class="card project-card"><div class="project-card-head">'.($cover!==''?'<img class="project-card-thumb" src="'.h(project_image_url($cover,$imageUrl)).'" alt="">':'').'<strong>'.h($item['title']??'Blogcikk').'</strong><span class="muted">'.(!empty($item['published'])?'Publikálva':'Piszkozat').'</span></div><div class="project-card-body">';
+ echo '<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="update_blog"><input type="hidden" name="blog_id" value="'.h($bid).'">';
+ echo '<label>Cikk címe<input name="title" required value="'.h($item['title']??'').'"></label><label>URL-azonosító (slug)<input name="slug" required value="'.h($item['slug']??'').'"></label>';
+ echo '<label>Rövid leírás – a kártyán jelenik meg<textarea name="excerpt" rows="3" required>'.h($item['excerpt']??'').'</textarea></label><label>Teljes cikk tartalma<textarea name="body" rows="10" required>'.h($item['body']??'').'</textarea></label>';
+ echo '<label>SEO cím<input name="seo_title" maxlength="70" value="'.h($item['seo_title']??'').'"></label><label>SEO meta leírás<textarea name="seo_description" rows="2" maxlength="170">'.h($item['seo_description']??'').'</textarea></label>';
+ echo '<label>Új borítókép (üresen hagyva marad a jelenlegi)<input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label><label><input type="checkbox" name="published" '.(!empty($item['published'])?'checked':'').' style="width:auto"> Publikálva – megjelenhet a weboldalon</label><button class="button">Cikk mentése</button></form>';
+ echo '<p class="muted">Publikus URL: /blog/'.h($item['slug']??'').'/</p><form method="post" onsubmit="return confirm(\'Biztosan törlöd ezt a blogcikket?\')"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="delete_blog"><input type="hidden" name="blog_id" value="'.h($bid).'"><button class="button danger-button">Cikk törlése</button></form></div></article>';
+}
+echo '</div><div class="card"><h2>Új blogcikk</h2><p class="muted">Töltsd fel a címet, a borítóképet, a rövid összefoglalót és a teljes cikket. A piszkozat nem jelenik meg a publikus oldalon.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="add_blog"><label>Cikk címe<input name="title" required></label><label>URL-azonosító (slug – üresen hagyva a címből készül)<input name="slug" placeholder="pl-ventilatie-cu-recuperare"></label><label>Rövid leírás – a kártyán jelenik meg<textarea name="excerpt" rows="3" required></textarea></label><label>Teljes cikk tartalma<textarea name="body" rows="10" required></textarea></label><label>SEO cím<input name="seo_title" maxlength="70"></label><label>SEO meta leírás<textarea name="seo_description" rows="2" maxlength="170"></textarea></label><label>Borítókép<input type="file" name="cover" accept="image/jpeg,image/png,image/webp" required></label><label><input type="checkbox" name="published" checked style="width:auto"> Publikálva – megjelenhet a weboldalon</label><button class="button">Blogcikk hozzáadása</button></form></div><div class="card"><h2>Új referencia-projekt</h2><p class="muted">Adj hozzá egy projektet és tölts fel egy vagy több fotót.</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="'.h(token()).'"><input type="hidden" name="action" value="add_project"><label>Projekt címe<input name="title" required placeholder="Casă unifamilială"></label><div class="formgrid"><div><label>Kép fölötti felirat<input name="location" placeholder="LOCUINȚĂ · 150 MP"></label></div><div><label>Rövid kiemelés / rendszer<input name="meta" placeholder="150 mp • Brink Flair"></label></div></div><label>Berendezés / márka<input name="system" placeholder="Brink Flair 325"></label><label>Projekt leírása<textarea name="description" rows="3"></textarea></label><label>Projektfotók<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple required></label><button class="button">Projekt hozzáadása</button></form></div>';
 echo '</div>';
 endpage();
